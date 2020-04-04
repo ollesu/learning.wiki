@@ -37,3 +37,23 @@ Create a record set, just like a telephone book record.
 Naked domain name or zone apex record - domain name without `www`. 
 
 
+## Encrypting EBS volumes
+
+If an EBS volume was created from encrypted snapshots, it'll be automatically encrypted. Otherwise, if it was created from unencrypted snapshots, it is not encrypted by default. 
+
+Run `lsblk` to see all EBS volumes on the EC2 instance.
+
+Run `file -s/dev/<ebsName>` to see whether there is already a file system on your newly created ESB volume. To create one,  `mkfs -t ext4 /dev/<ebsName>`. 
+
+You can create a file directory in your root directory (/) with `mkdir <filesystemName>`.`Mount /dev/<ebsName> /<filesystemName>`. 
+
+To unmount, `umount -d /dev/<ebsName>`. 
+
+Create snapshot -> create a new EBS volume with this snapshot.
+
+You can encrypt a root volume in two ways:
+
+1. Through operating system;
+2. Through creating a snapshot, making a copy of this snapshot, which will give you an option to encrypt this copy. 
+
+You can create an image (Amazon Machine Image) from an EBS snapshot to deploy a new EC2 instance with an encrypted root volume. 
